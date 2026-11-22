@@ -65,20 +65,50 @@ test_that("column labels are plain text over a blue rule", {
     style <- gt_styles_at(out, location)[[1]]
     expect_equal(style$cell_text$color, "#262626")
     expect_equal(style$cell_text$weight, "600")
-    # A canvas fill, not a band: it resets any fill left by another theme.
-    expect_equal(style$cell_fill$color, "#FFFFFF")
+    expect_null(style$cell_fill)
+  }
+})
+
+test_that("a later background option sets dashboard header cells without fills", {
+  local_font_options()
+  tbl <- gt::gt(data.frame(x = 1, y = 2, z = 3)) |>
+    gt::tab_spanner(label = "Values", columns = c(y, z))
+  partly_filled <- tbl |>
+    gt::tab_style(
+      style = gt::cell_fill(color = "#204D6D"),
+      locations = gt::cells_column_labels(columns = x)
+    )
+
+  for (input in list(tbl, partly_filled)) {
+    out <- gt_theme_ekio_dashboard(input) |>
+      gt::tab_options(column_labels.background.color = "#F2E8D5")
+    html <- as.character(gt::as_raw_html(out))
+    pattern <- '<th[^>]*class="[^"]*gt_(col_heading|column_spanner_outer)[^>]*>'
+    tags <- regmatches(html, gregexpr(pattern, html))[[1]]
+    colors <- rep("background-color: #F2E8D5", 4)
+    if (identical(input, partly_filled)) {
+      colors[[1]] <- "background-color: #FFFFFF"
+    }
+
+    expect_length(tags, 4)
+    expect_true(all(mapply(grepl, colors, tags, MoreArgs = list(fixed = TRUE))))
   }
 })
 
 test_that("the header resets a filled band left by another theme", {
   local_font_options()
   stacked <- gt::gt(head(mtcars, 3), rownames_to_stub = TRUE) |>
+    gt::tab_stubhead(label = "Model") |>
+    gt::tab_spanner(label = "Values", columns = c(mpg, cyl)) |>
     gt_theme_hokusai() |>
     gt_theme_ekio_dashboard()
   html <- html_block_css(stacked)
   header_tags <- regmatches(
     html,
-    gregexpr('<th[^>]*class="gt_col_heading[^>]*>', html)
+    gregexpr(
+      '<th[^>]*class="[^"]*gt_(col_heading|column_spanner_outer)[^>]*>',
+      html
+    )
   )[[1]]
 
   expect_gt(length(header_tags), 0)

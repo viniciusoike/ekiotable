@@ -194,20 +194,6 @@
   return(groups[!is.na(groups)])
 }
 
-# Assumes a gt table object and a group that defines summaries. gt names
-# every summary function but merges same-labeled rows across calls, so the
-# rendered row count is the number of distinct display labels.
-.summary_row_count <- function(data, group) {
-  fns <- lapply(data[["_summary"]], function(summary) {
-    if (group %in% summary$groups) {
-      vapply(summary$fns, function(fn) as.character(fn$label), character(1))
-    } else {
-      NULL
-    }
-  })
-  return(length(unique(unlist(fns))))
-}
-
 # Assumes a gt table object. Rows outside any group have an NA group id.
 .has_row_groups <- function(data) {
   return(any(!is.na(data[["_stub_df"]]$group_id)))

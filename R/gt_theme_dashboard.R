@@ -173,16 +173,10 @@ gt_theme_ekio_dashboard <- function(
       footnotes.background.color = pal$canvas
     ) |>
     gt::tab_style(
-      style = list(
-        gt::cell_text(
-          color = colors$text,
-          weight = "600",
-          font = stack_labels
-        ),
-        # A canvas fill, not a band. A cell style beats any option set by a
-        # previous theme, so this clears a filled header left beneath it.
-        gt::cell_fill(color = pal$canvas),
-        .header_seam_css(pal$canvas)
+      style = gt::cell_text(
+        color = colors$text,
+        weight = "600",
+        font = stack_labels
       ),
       locations = list(
         gt::cells_column_labels(),
@@ -234,6 +228,37 @@ gt_theme_ekio_dashboard <- function(
       style = .figure_css,
       locations = list(gt::cells_body(), gt::cells_stub())
     )
+
+  # Only inherited cell fills need an inline reset. Other header cells can
+  # still take their background from tab_options().
+  header_locs <- c("columns_columns", "columns_groups", "stubhead")
+  styles <- data[["_styles"]]
+  header_styles <- styles[styles$locname %in% header_locs, ]
+  has_fill <- vapply(
+    header_styles$styles,
+    function(style) "cell_fill" %in% names(style),
+    logical(1)
+  )
+  filled <- header_styles[has_fill, ]
+  if (nrow(filled) > 0L) {
+    columns <- filled$colname[filled$locname == "columns_columns"]
+    spanners <- filled$grpname[filled$locname == "columns_groups"]
+    locations <- list(
+      gt::cells_column_labels(columns = tidyselect::any_of(columns)),
+      gt::cells_column_spanners(spanners = tidyselect::any_of(spanners))
+    )
+    if ("stubhead" %in% filled$locname) {
+      locations <- c(locations, list(gt::cells_stubhead()))
+    }
+    styled_table <- gt::tab_style(
+      styled_table,
+      style = list(
+        gt::cell_fill(color = pal$canvas),
+        .header_seam_css(pal$canvas)
+      ),
+      locations = locations
+    )
+  }
 
   styled_table <- .hokusai_structure(
     styled_table,

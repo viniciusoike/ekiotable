@@ -12,8 +12,7 @@ test_that("Hokusai palettes render plain and grouped analytical tables", {
     out <- gt_theme_hokusai(tbl, palette = palette)
     expect_s3_class(out, "gt_tbl")
     expect_equal(out[["_data"]], tbl[["_data"]])
-    # Value and stub cells, each with the summary style and the closing rule.
-    expect_equal(nrow(summary_entries(out, "summary_cells")), 4L)
+    expect_equal(nrow(summary_entries(out, "summary_cells")), 2L)
     expect_equal(nrow(summary_entries(out, "grand_summary_cells")), 2L)
     expect_match(gt::as_raw_html(out), "tabular-nums", fixed = TRUE)
     expect_match(
@@ -312,7 +311,7 @@ test_that("the group rule survives a summary row above it", {
     )
   tags <- grep(
     "gt_summary_row",
-    gt_row_tags(html_block_css(gt_theme_hokusai(tbl))),
+    gt_row_tags(as.character(gt::as_raw_html(gt_theme_hokusai(tbl)))),
     value = TRUE
   )
   blue_rule <- "border-bottom-color: #204D6D"

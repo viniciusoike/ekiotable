@@ -138,15 +138,21 @@ test_that("grand totals keep their double rule across summary placements", {
         adjacent <- case$final_group == "a" && case$summary_side == "bottom"
         above <- tags[grand[[1]] - 1L]
         expect_equal(grepl("gt_summary_row", above, fixed = TRUE), adjacent)
+        if (adjacent) {
+          subtotal <- tags[grand[[1]] - c(2L, 1L)]
+          expect_match(subtotal, "gt_last_summary_row", fixed = TRUE)
+          expect_match(subtotal, "border-bottom-color: #204D6D", fixed = TRUE)
+        }
       }
     }
   }
 })
 
-# gt merges summary rows that share a display label, even when their ids
-# differ, so the themes must count labels to find the final row.
-shared_label_tbl <- function() {
-  gt::gt(
+two_summary_calls <- function(second_id, second_label) {
+  second_summary <- bquote(
+    list(id = .(second_id), label = .(second_label)) ~ mean(.)
+  )
+  tbl <- gt::gt(
     data.frame(g = c("a", "a", "b"), x = 1:3, y = 4:6),
     groupname_col = "g"
   ) |>
@@ -158,49 +164,89 @@ shared_label_tbl <- function() {
     gt::summary_rows(
       groups = "a",
       columns = "y",
-      fns = list(list(id = "total_y", label = "Total") ~ sum(.))
-    ) |>
+      fns = list(second_summary)
+    )
+  return(tbl)
+}
+
+expect_summary_closing_rule <- function(tbl) {
+  tags <- grep(
+    "gt_summary_row",
+    gt_row_tags(as.character(gt::as_raw_html(tbl))),
+    value = TRUE
+  )
+  closing <- rep(c(FALSE, TRUE), each = 3)
+  blue <- grepl("border-bottom-color: #204D6D", tags, fixed = TRUE)
+  expect_length(grep("gt_stub", tags, value = TRUE), 2)
+  expect_identical(grepl("gt_last_summary_row", tags, fixed = TRUE), closing)
+  return(expect_identical(blue, closing))
+}
+
+test_that("the closing rule follows the last rendered summary row", {
+  local_font_options()
+  # gt merges the two plain Total labels despite their distinct ids.
+  shared_label_tbl <- two_summary_calls("total_y", "Total") |>
     gt::summary_rows(
       groups = "a",
       columns = "x",
       fns = list(Average = ~ mean(.))
     )
-}
-
-test_that("the closing rule follows the last rendered summary row", {
-  local_font_options()
+  cases <- list(
+    shared_label_tbl,
+    two_summary_calls("total_y", gt::md("**Total**")),
+    two_summary_calls("total_y", gt::md("Total"))
+  )
   for (theme in themes[c("hokusai", "dashboard")]) {
-    tags <- grep(
-      "gt_summary_row",
-      gt_row_tags(html_block_css(theme(shared_label_tbl()))),
-      value = TRUE
-    )
+    for (tbl in cases) {
+      expect_summary_closing_rule(theme(tbl))
+    }
+  }
+})
 
-    # The two Total ids merge into one rendered row.
-    expect_length(grep("gt_stub", tags, value = TRUE), 2)
+test_that("the closing rule handles a summary id reused with another label", {
+  local_font_options()
+  tbl <- two_summary_calls("total_x", "Mean")
+  for (theme in themes[c("hokusai", "dashboard")]) {
+    expect_summary_closing_rule(theme(tbl))
+  }
+})
 
-    closing <- grep("gt_last_summary_row", tags, value = TRUE)
-    expect_gt(length(closing), 0)
-    expect_true(all(grepl(
-      "border-bottom-color: #204D6D",
-      closing,
-      fixed = TRUE
-    )))
+test_that("summary closing rules use the rendered table id and palette", {
+  local_font_options()
+  for (theme in list(gt_theme_hokusai, gt_theme_ekio_dashboard)) {
+    for (palette in names(.hokusai_palettes)) {
+      tbl <- theme(
+        two_summary_calls("total_y", gt::md("Total")),
+        palette = palette
+      )
+      html <- html_block_css(tbl)
+      id <- sub('^<div id="([^"]+)".*', '\\1', strsplit(html, "\n")[[1]][[1]])
+      color <- .hokusai_palettes[[palette]][["blue"]]
+      expect_true(grepl(
+        paste0(
+          "#",
+          id,
+          " .gt_summary_row.gt_last_summary_row {\n",
+          "  border-bottom-color: ",
+          color,
+          ";\n}"
+        ),
+        html,
+        fixed = TRUE
+      ))
+    }
   }
 })
 
 test_that("the smallest accepted font size keeps every role visible", {
   local_font_options()
-  smallest <- list(
-    gt_theme_ekio(small_tbl(), font_size = 1),
-    gt_theme_hokusai(small_tbl(), font_size = 1),
-    gt_theme_ekio_dashboard(small_tbl(), font_size = 1)
-  )
+  ekio <- gt_theme_ekio(small_tbl(), font_size = 1)
+  hokusai <- gt_theme_hokusai(small_tbl(), font_size = 1)
+  dashboard <- gt_theme_ekio_dashboard(small_tbl(), font_size = 1)
 
-  for (out in smallest) {
-    html <- html_block_css(out)
-    for (size in c("font-size: 0px", "font-size: -1px", "font-size: -2px")) {
-      expect_false(grepl(size, html, fixed = TRUE))
-    }
+  expect_identical(gt_option(ekio, "column_labels_font_size"), "1px")
+  for (out in list(ekio, hokusai, dashboard)) {
+    expect_identical(gt_option(out, "source_notes_font_size"), "1px")
+    expect_identical(gt_option(out, "footnotes_font_size"), "1px")
   }
 })
