@@ -61,14 +61,16 @@
 
 ## Bug fixes
 
-* Fixed the blue closing rule after a group summary landing past the last
-  rendered row. gt merges summary rows that share a display label, even when
-  their ids differ, so `gt_theme_hokusai()` and `gt_theme_ekio_dashboard()`
-  now count labels to find the final row.
+* Fixed the blue closing rule after a group summary landing on the wrong row
+  or failing to render. gt merges summary rows that share a display label,
+  even when their ids differ, and resolves row targeting by id, so
+  `gt_theme_hokusai()` and `gt_theme_ekio_dashboard()` now rule off the
+  rendered final summary row with CSS scoped to the table.
 
 * Fixed `gt_theme_ekio_dashboard()` leaving dark column labels on a header
-  band filled by an earlier theme. Its header cells now carry an explicit
-  canvas fill, which resets any fill beneath them.
+  band filled by an earlier theme. It now resets only the header cells that
+  carry an inherited fill, so a later `tab_options()` background still wins
+  on a fresh table.
 
 * Fixed `gt_theme_ekio(stripe = FALSE)` keeping a striped stub when the
   table was striped by an earlier theme. The stub now stays unstriped,
