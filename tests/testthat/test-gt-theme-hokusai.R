@@ -85,6 +85,30 @@ test_that("headings have breathing room above the inverted band", {
   expect_equal(gt_option(out, "heading_padding"), "8px")
 })
 
+test_that("balanced insets apply only to Hokusai spanners at every level", {
+  tbl <- gt::gt(
+    data.frame(model = "One", hp = 120, trq = 190, city = 24, highway = 32),
+    rowname_col = "model"
+  ) |>
+    gt::tab_stubhead(label = "Model") |>
+    gt::tab_spanner(label = "Performance", columns = c(hp, trq)) |>
+    gt::tab_spanner(label = "Economy", columns = c(city, highway)) |>
+    gt::tab_spanner(label = "Specs", columns = c(hp, trq, city, highway))
+  spanner_pattern <- '<th[^>]*class="[^"]*gt_column_spanner_outer[^"]*"[^>]*>'
+  for (reversed in c(TRUE, FALSE)) {
+    html <- html_block_css(gt_theme_hokusai(tbl, reversed = reversed))
+    spanners <- regmatches(html, gregexpr(spanner_pattern, html))[[1]]
+
+    expect_length(spanners, 3)
+    expect_true(all(grepl("padding-inline: 4px;", spanners, fixed = TRUE)))
+    expect_false(grepl(
+      'id="a::stub"[^>]*padding-inline|padding-inline[^>]*id="a::stub"',
+      html
+    ))
+  }
+  expect_no_match(html_block_css(tbl), "padding-inline: 4px;", fixed = TRUE)
+})
+
 test_that("the inverted band closes in blue but retains paper spanner rules", {
   for (palette in names(.hokusai_palettes)) {
     out <- small_tbl() |>

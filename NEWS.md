@@ -49,6 +49,9 @@
 * Tightened the `gt_theme_hokusai()` header band: column labels use 8px
   padding, and spanners use the same semibold weight as labels.
 
+* `gt_theme_hokusai()` gives spanner underlines equal insets on both sides
+  (#17).
+
 * Changed row group headings in `gt_theme_ekio()` and `gt_theme_hokusai()` to
   the body text color. The blue rule above each group stays, and blue now marks
   only summary rows, so a group heading no longer reads as a total.

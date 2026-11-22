@@ -236,7 +236,8 @@ gt_theme_hokusai <- function(
           font = stack_labels
         ),
         gt::cell_fill(color = label_background),
-        .header_seam_css(label_background)
+        # gt removes the outside padding from the first and last spanner.
+        paste(.header_seam_css(label_background), "padding-inline: 4px;")
       ),
       locations = gt::cells_column_spanners()
     ) |>
