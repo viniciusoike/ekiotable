@@ -49,9 +49,12 @@ test_that("row labels sit indented under group headings, and only there", {
       head(mtcars, 3),
       rownames_to_stub = TRUE
     )))
+    partly <- data_stub_tags(theme(partly_grouped_tbl()))
 
     expect_true(all(grepl(indent, grouped, fixed = TRUE)))
     expect_false(any(grepl(indent, plain, fixed = TRUE)))
+    # Rows outside any group keep the flush margin.
+    expect_identical(grepl(indent, partly, fixed = TRUE), c(TRUE, TRUE, FALSE))
   }
 })
 
@@ -136,6 +139,68 @@ test_that("grand totals keep their double rule across summary placements", {
         above <- tags[grand[[1]] - 1L]
         expect_equal(grepl("gt_summary_row", above, fixed = TRUE), adjacent)
       }
+    }
+  }
+})
+
+# gt merges summary rows that share a display label, even when their ids
+# differ, so the themes must count labels to find the final row.
+shared_label_tbl <- function() {
+  gt::gt(
+    data.frame(g = c("a", "a", "b"), x = 1:3, y = 4:6),
+    groupname_col = "g"
+  ) |>
+    gt::summary_rows(
+      groups = "a",
+      columns = "x",
+      fns = list(list(id = "total_x", label = "Total") ~ sum(.))
+    ) |>
+    gt::summary_rows(
+      groups = "a",
+      columns = "y",
+      fns = list(list(id = "total_y", label = "Total") ~ sum(.))
+    ) |>
+    gt::summary_rows(
+      groups = "a",
+      columns = "x",
+      fns = list(Average = ~ mean(.))
+    )
+}
+
+test_that("the closing rule follows the last rendered summary row", {
+  local_font_options()
+  for (theme in themes[c("hokusai", "dashboard")]) {
+    tags <- grep(
+      "gt_summary_row",
+      gt_row_tags(html_block_css(theme(shared_label_tbl()))),
+      value = TRUE
+    )
+
+    # The two Total ids merge into one rendered row.
+    expect_length(grep("gt_stub", tags, value = TRUE), 2)
+
+    closing <- grep("gt_last_summary_row", tags, value = TRUE)
+    expect_gt(length(closing), 0)
+    expect_true(all(grepl(
+      "border-bottom-color: #204D6D",
+      closing,
+      fixed = TRUE
+    )))
+  }
+})
+
+test_that("the smallest accepted font size keeps every role visible", {
+  local_font_options()
+  smallest <- list(
+    gt_theme_ekio(small_tbl(), font_size = 1),
+    gt_theme_hokusai(small_tbl(), font_size = 1),
+    gt_theme_ekio_dashboard(small_tbl(), font_size = 1)
+  )
+
+  for (out in smallest) {
+    html <- html_block_css(out)
+    for (size in c("font-size: 0px", "font-size: -1px", "font-size: -2px")) {
+      expect_false(grepl(size, html, fixed = TRUE))
     }
   }
 })

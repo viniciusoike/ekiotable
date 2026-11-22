@@ -163,20 +163,26 @@ gt_theme_ekio_dashboard <- function(
       table.border.left.style = "none",
       table.border.right.style = "none",
 
-      source_notes.font.size = gt::px(size_notes),
+      source_notes.font.size = .px_min(size_notes),
       source_notes.border.lr.style = "none",
       source_notes.padding = gt::px(padding),
       source_notes.background.color = pal$canvas,
 
-      footnotes.font.size = gt::px(size_notes),
+      footnotes.font.size = .px_min(size_notes),
       footnotes.padding = gt::px(padding),
       footnotes.background.color = pal$canvas
     ) |>
     gt::tab_style(
-      style = gt::cell_text(
-        color = colors$text,
-        weight = "600",
-        font = stack_labels
+      style = list(
+        gt::cell_text(
+          color = colors$text,
+          weight = "600",
+          font = stack_labels
+        ),
+        # A canvas fill, not a band. A cell style beats any option set by a
+        # previous theme, so this clears a filled header left beneath it.
+        gt::cell_fill(color = pal$canvas),
+        .header_seam_css(pal$canvas)
       ),
       locations = list(
         gt::cells_column_labels(),

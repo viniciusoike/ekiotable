@@ -61,6 +61,28 @@
 
 ## Bug fixes
 
+* Fixed the blue closing rule after a group summary landing past the last
+  rendered row. gt merges summary rows that share a display label, even when
+  their ids differ, so `gt_theme_hokusai()` and `gt_theme_ekio_dashboard()`
+  now count labels to find the final row.
+
+* Fixed `gt_theme_ekio_dashboard()` leaving dark column labels on a header
+  band filled by an earlier theme. Its header cells now carry an explicit
+  canvas fill, which resets any fill beneath them.
+
+* Fixed `gt_theme_ekio(stripe = FALSE)` keeping a striped stub when the
+  table was striped by an earlier theme. The stub now stays unstriped,
+  matching the theme's design.
+
+* Fixed row labels outside any group appearing indented under a group
+  heading in partly grouped tables. Only rows inside a named group indent.
+
+* Fixed derived font sizes collapsing to `0px` and negative values at the
+  smallest accepted `font_size`. Column labels, source notes, and footnotes
+  keep a 1px floor.
+
+* Removed the unused `mist` color values from the Hokusai palettes.
+
 * Fixed tabular figures leaking to other tables. Both themes set
   `font-variant-numeric` on their own body, stub, and summary cells instead
   of adding an unscoped `.gt_row` rule, which in knitr and Quarto output

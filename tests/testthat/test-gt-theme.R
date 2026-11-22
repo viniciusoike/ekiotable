@@ -44,6 +44,15 @@ test_that("gt_theme_ekio() uses ekioplot palettes", {
   )
 })
 
+test_that("stripe = FALSE clears stub striping inherited from another theme", {
+  local_font_options()
+  stacked <- gt::gt(head(mtcars, 3), rownames_to_stub = TRUE) |>
+    gt_theme_hokusai() |>
+    gt_theme_ekio(stripe = FALSE)
+
+  expect_false(gt_option(stacked, "row_striping_include_stub"))
+})
+
 test_that("gt_theme_ekio() rejects a non-string font family", {
   local_font_options()
   expect_snapshot(

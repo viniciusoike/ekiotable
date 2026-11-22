@@ -65,8 +65,33 @@ test_that("column labels are plain text over a blue rule", {
     style <- gt_styles_at(out, location)[[1]]
     expect_equal(style$cell_text$color, "#262626")
     expect_equal(style$cell_text$weight, "600")
-    expect_null(style$cell_fill)
+    # A canvas fill, not a band: it resets any fill left by another theme.
+    expect_equal(style$cell_fill$color, "#FFFFFF")
   }
+})
+
+test_that("the header resets a filled band left by another theme", {
+  local_font_options()
+  stacked <- gt::gt(head(mtcars, 3), rownames_to_stub = TRUE) |>
+    gt_theme_hokusai() |>
+    gt_theme_ekio_dashboard()
+  html <- html_block_css(stacked)
+  header_tags <- regmatches(
+    html,
+    gregexpr('<th[^>]*class="gt_col_heading[^>]*>', html)
+  )[[1]]
+
+  expect_gt(length(header_tags), 0)
+  expect_true(all(grepl(
+    "background-color: #FFFFFF",
+    header_tags,
+    fixed = TRUE
+  )))
+  expect_false(any(grepl(
+    "box-shadow: 1px 0 0 0 #204D6D",
+    header_tags,
+    fixed = TRUE
+  )))
 })
 
 test_that("the dashboard reuses the Hokusai palettes", {
