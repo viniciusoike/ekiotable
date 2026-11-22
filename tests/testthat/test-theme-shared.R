@@ -101,3 +101,41 @@ test_that("filled header cells cover the sub-pixel seams between them", {
     )))
   }
 })
+
+test_that("grand totals keep their double rule across summary placements", {
+  cases <- expand.grid(
+    summary_side = c("top", "bottom"),
+    grand_side = c("top", "bottom"),
+    final_group = c("a", "b"),
+    stringsAsFactors = FALSE
+  )
+  for (theme in themes[c("hokusai", "dashboard")]) {
+    for (i in seq_len(nrow(cases))) {
+      case <- cases[i, ]
+      tbl <- grouped_tbl() |>
+        gt::row_group_order(groups = setdiff(c("a", "b"), case$final_group)) |>
+        gt::summary_rows(
+          groups = "a",
+          columns = x,
+          fns = list(Total = ~ sum(.)),
+          side = case$summary_side
+        ) |>
+        gt::grand_summary_rows(
+          columns = x,
+          fns = list("Grand total" = ~ sum(.)),
+          side = case$grand_side
+        )
+      tags <- gt_row_tags(as.character(gt::as_raw_html(theme(tbl))))
+      grand <- grep("gt_grand_summary_row", tags)
+      edge <- if (case$grand_side == "top") "bottom" else "top"
+
+      expect_length(grand, 2)
+      expect_match(tags[grand], paste0("border-", edge, "-style: double"))
+      if (case$grand_side == "bottom") {
+        adjacent <- case$final_group == "a" && case$summary_side == "bottom"
+        above <- tags[grand[[1]] - 1L]
+        expect_equal(grepl("gt_summary_row", above, fixed = TRUE), adjacent)
+      }
+    }
+  }
+})
