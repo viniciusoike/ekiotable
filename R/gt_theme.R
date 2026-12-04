@@ -109,7 +109,7 @@ gt_theme_ekio <- function(
       heading.border.bottom.color = colors$editorial,
 
       column_labels.background.color = colors$structure,
-      column_labels.font.size = gt::px(font_size - 1),
+      column_labels.font.size = .px_min(font_size - 1),
       column_labels.font.weight = "600",
       column_labels.padding = gt::px(10),
       column_labels.border.top.style = "none",
@@ -130,6 +130,8 @@ gt_theme_ekio <- function(
 
       data_row.padding = gt::px(8),
       row.striping.include_table_body = stripe,
+      # The stub stays unfilled by design, whatever a previous theme set.
+      row.striping.include_stub = FALSE,
       row.striping.background_color = colors$stripe_bg,
 
       summary_row.background.color = colors$structure_light,
@@ -151,12 +153,12 @@ gt_theme_ekio <- function(
       table.border.left.style = "none",
       table.border.right.style = "none",
 
-      source_notes.font.size = gt::px(font_size - 3),
+      source_notes.font.size = .px_min(font_size - 3),
       source_notes.border.lr.style = "none",
       source_notes.padding = gt::px(10),
       source_notes.background.color = surface,
 
-      footnotes.font.size = gt::px(font_size - 3),
+      footnotes.font.size = .px_min(font_size - 3),
       footnotes.padding = gt::px(8),
       footnotes.background.color = surface
     ) |>
@@ -241,12 +243,13 @@ gt_theme_ekio <- function(
     )
 
   # gt keeps one raw CSS string per cell, so the indent restates the figure
-  # style it would otherwise replace.
+  # style it would otherwise replace. Only rows inside a named group step in;
+  # ungrouped rows keep the flush margin.
   if (.has_row_groups(data)) {
     styled_table <- gt::tab_style(
       styled_table,
       style = paste(.figure_css, .stub_indent_css),
-      locations = gt::cells_stub()
+      locations = gt::cells_stub(rows = .grouped_row_indices(data))
     )
   }
 

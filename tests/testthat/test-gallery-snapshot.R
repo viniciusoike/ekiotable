@@ -22,6 +22,13 @@ gallery_simple_table <- function() {
 }
 
 gallery_complete_table <- function() {
+  footnoted_label <- function(label) {
+    style <- paste(
+      "float: right; margin-left: .2em;",
+      "max-width: calc(100% - .7em); overflow-wrap: anywhere;"
+    )
+    return(gt::html(paste0('<span style="', style, '">', label, "</span>")))
+  }
   pizza_source <- data.frame(
     category = gt::pizzaplace$type,
     size = gt::pizzaplace$size,
@@ -44,7 +51,7 @@ gallery_complete_table <- function() {
   )
   pizza_data <- pizza_data[order(pizza_data$category, pizza_data$size), ]
 
-  pizza_data |>
+  tbl <- pizza_data |>
     gt::gt(
       rowname_col = "size",
       groupname_col = "category",
@@ -57,9 +64,9 @@ gallery_complete_table <- function() {
     gt::tab_stubhead(label = "Size") |>
     gt::tab_spanner(label = "Sales", columns = c(pizzas, revenue)) |>
     gt::cols_label(
-      pizzas = "Pizzas sold",
+      pizzas = footnoted_label("Pizzas sold"),
       revenue = "Revenue",
-      average_price = "Average price"
+      average_price = footnoted_label("Average price")
     ) |>
     gt::fmt_integer(columns = pizzas) |>
     gt::fmt_currency(columns = revenue, currency = "USD", decimals = 0) |>
@@ -95,12 +102,17 @@ gallery_complete_table <- function() {
       fmt = ~ gt::fmt_currency(., currency = "USD", decimals = 0)
     ) |>
     gt::tab_footnote(
-      footnote = "Counts pizzas sold, not distinct orders.",
+      footnote = "Counts pizzas sold, not distinct orders; an order can contain several pizzas.",
       locations = gt::cells_column_labels(columns = pizzas)
+    ) |>
+    gt::tab_footnote(
+      footnote = "Revenue divided by pizzas sold within each category and size.",
+      locations = gt::cells_column_labels(columns = average_price)
     ) |>
     gt::tab_source_note(
       source_note = gt::md("Source: **gt::pizzaplace**, pizza sales in 2015.")
     )
+  return(tbl)
 }
 
 test_that("gallery tables render stable HTML", {

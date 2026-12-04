@@ -74,6 +74,12 @@
 # sets tabular-nums on right-aligned cells only; this covers every row cell.
 .figure_css <- "font-variant-numeric: tabular-nums lining-nums;"
 
+# Derived sizes keep a 1px floor so every accepted font_size, down to 1,
+# still produces a valid, visible CSS size for the smaller roles.
+.px_min <- function(size) {
+  return(gt::px(max(1, size)))
+}
+
 # Row labels under a group heading step in from it. gt's stub padding is 5px;
 # this adds 12px. Padding rather than text-indent keeps wrapped labels aligned.
 .stub_indent_css <- "padding-left: 17px;"
@@ -188,19 +194,15 @@
   return(groups[!is.na(groups)])
 }
 
-# Assumes a gt table object and a group that defines summaries. gt names
-# every summary function and merges same-named rows across calls, so the
-# row count is the number of distinct names.
-.summary_row_count <- function(data, group) {
-  fns <- lapply(data[["_summary"]], function(summary) {
-    if (group %in% summary$groups) names(summary$fns) else NULL
-  })
-  return(length(unique(unlist(fns))))
-}
-
 # Assumes a gt table object. Rows outside any group have an NA group id.
 .has_row_groups <- function(data) {
   return(any(!is.na(data[["_stub_df"]]$group_id)))
+}
+
+# Assumes a gt table object. Row positions that sit inside a named group;
+# rows outside any group keep the flush margin.
+.grouped_row_indices <- function(data) {
+  return(which(!is.na(data[["_stub_df"]]$group_id)))
 }
 
 # Assumes a gt table object with a `_summary` entry.
@@ -231,7 +233,7 @@
 
 # Representative RGB colors extracted from the four supplied reproductions
 # (cropped 4% at each edge, reduced to 400 px, median-cut quantized to 10 colors).
-# Ink, blue, mist, and paper are extracted colors. White is a neutral canvas.
+# Ink, blue, and paper are extracted colors. White is a neutral canvas.
 # Each palette includes the shared gray scale for rules, zebra stripes, and
 # other neutral elements.
 # These describe the supplied digital images, not original print pigments.
@@ -240,7 +242,6 @@
   mountain = c(
     ink = "#204D6D",
     blue = "#204D6D",
-    mist = "#ACC1C2",
     paper = "#EFEADE",
     canvas = "#FFFFFF",
     .hokusai_grays
@@ -249,7 +250,6 @@
   wind = c(
     ink = "#3F5C6C",
     blue = "#3F5C6C",
-    mist = "#919E9F",
     paper = "#DDD5C4",
     canvas = "#FFFFFF",
     .hokusai_grays
@@ -258,7 +258,6 @@
   blossom = c(
     ink = "#2C4254",
     blue = "#2A5471",
-    mist = "#8F8D7A",
     paper = "#D3C8A9",
     canvas = "#FFFFFF",
     .hokusai_grays
@@ -267,7 +266,6 @@
   lake = c(
     ink = "#3D5369",
     blue = "#416880",
-    mist = "#9DA99E",
     paper = "#FCE8C6",
     canvas = "#FFFFFF",
     .hokusai_grays

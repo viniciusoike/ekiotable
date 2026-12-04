@@ -12,8 +12,7 @@ test_that("Hokusai palettes render plain and grouped analytical tables", {
     out <- gt_theme_hokusai(tbl, palette = palette)
     expect_s3_class(out, "gt_tbl")
     expect_equal(out[["_data"]], tbl[["_data"]])
-    # Value and stub cells, each with the summary style and the closing rule.
-    expect_equal(nrow(summary_entries(out, "summary_cells")), 4L)
+    expect_equal(nrow(summary_entries(out, "summary_cells")), 2L)
     expect_equal(nrow(summary_entries(out, "grand_summary_cells")), 2L)
     expect_match(gt::as_raw_html(out), "tabular-nums", fixed = TRUE)
     expect_match(
@@ -83,6 +82,30 @@ test_that("headings have breathing room above the inverted band", {
     gt_theme_hokusai()
 
   expect_equal(gt_option(out, "heading_padding"), "8px")
+})
+
+test_that("balanced insets apply only to Hokusai spanners at every level", {
+  tbl <- gt::gt(
+    data.frame(model = "One", hp = 120, trq = 190, city = 24, highway = 32),
+    rowname_col = "model"
+  ) |>
+    gt::tab_stubhead(label = "Model") |>
+    gt::tab_spanner(label = "Performance", columns = c(hp, trq)) |>
+    gt::tab_spanner(label = "Economy", columns = c(city, highway)) |>
+    gt::tab_spanner(label = "Specs", columns = c(hp, trq, city, highway))
+  spanner_pattern <- '<th[^>]*class="[^"]*gt_column_spanner_outer[^"]*"[^>]*>'
+  for (reversed in c(TRUE, FALSE)) {
+    html <- html_block_css(gt_theme_hokusai(tbl, reversed = reversed))
+    spanners <- regmatches(html, gregexpr(spanner_pattern, html))[[1]]
+
+    expect_length(spanners, 3)
+    expect_true(all(grepl("padding-inline: 4px;", spanners, fixed = TRUE)))
+    expect_false(grepl(
+      'id="a::stub"[^>]*padding-inline|padding-inline[^>]*id="a::stub"',
+      html
+    ))
+  }
+  expect_no_match(html_block_css(tbl), "padding-inline: 4px;", fixed = TRUE)
 })
 
 test_that("the inverted band closes in blue but retains paper spanner rules", {
@@ -288,7 +311,7 @@ test_that("the group rule survives a summary row above it", {
     )
   tags <- grep(
     "gt_summary_row",
-    gt_row_tags(html_block_css(gt_theme_hokusai(tbl))),
+    gt_row_tags(as.character(gt::as_raw_html(gt_theme_hokusai(tbl)))),
     value = TRUE
   )
   blue_rule <- "border-bottom-color: #204D6D"

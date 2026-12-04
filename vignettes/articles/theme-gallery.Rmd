@@ -92,6 +92,16 @@ the stub labels (`rowname_col`). Only additive quantities receive totals;
 average prices are left blank in summary rows.
 
 ```{r complete-table}
+# gt appends column-label marks. Float the label to keep its right edge aligned.
+footnoted_label <- function(label) {
+  # shortcut: reserves room for single-digit marks, adjust for wider marks.
+  style <- paste(
+    "float: right; margin-left: .2em;",
+    "max-width: calc(100% - .7em); overflow-wrap: anywhere;"
+  )
+  return(gt::html(paste0('<span style="', style, '">', label, "</span>")))
+}
+
 complete_table <- pizza_data |>
   gt(rowname_col = "size", groupname_col = "category") |>
   tab_header(
@@ -101,9 +111,9 @@ complete_table <- pizza_data |>
   tab_stubhead(label = "Size") |>
   tab_spanner(label = "Sales", columns = c(pizzas, revenue)) |>
   cols_label(
-    pizzas = "Pizzas sold",
+    pizzas = footnoted_label("Pizzas sold"),
     revenue = "Revenue",
-    average_price = "Average price"
+    average_price = footnoted_label("Average price")
   ) |>
   fmt_integer(columns = pizzas) |>
   fmt_currency(columns = revenue, currency = "USD", decimals = 0) |>

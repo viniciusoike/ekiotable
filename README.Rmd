@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# ekiotable
+# ekiotable <a href="https://viniciusoike.github.io/ekiotable/"><img src="man/figures/logo.png" align="right" height="138" alt="ekiotable website" /></a>
 
 <!-- badges: start -->
 

@@ -43,6 +43,14 @@ grouped_tbl <- function() {
   return(gt::gt(d, groupname_col = "g"))
 }
 
+# One named group over a row subset; the last row sits outside any group.
+partly_grouped_tbl <- function() {
+  return(
+    gt::gt(data.frame(x = 1:3), rownames_to_stub = TRUE) |>
+      gt::tab_row_group(label = "a", rows = 1:2)
+  )
+}
+
 # Summary value cells and their stub labels share one locname. The stub
 # label is the entry with no column.
 summary_entries <- function(tbl, locname) {

@@ -202,12 +202,12 @@ gt_theme_hokusai <- function(
       table.border.left.style = "none",
       table.border.right.style = "none",
 
-      source_notes.font.size = gt::px(size_notes),
+      source_notes.font.size = .px_min(size_notes),
       source_notes.border.lr.style = "none",
       source_notes.padding = gt::px(10),
       source_notes.background.color = pal$canvas,
 
-      footnotes.font.size = gt::px(size_notes),
+      footnotes.font.size = .px_min(size_notes),
       footnotes.padding = gt::px(8),
       footnotes.background.color = pal$canvas
     ) |>
@@ -236,7 +236,8 @@ gt_theme_hokusai <- function(
           font = stack_labels
         ),
         gt::cell_fill(color = label_background),
-        .header_seam_css(label_background)
+        # gt removes the outside padding from the first and last spanner.
+        paste(.header_seam_css(label_background), "padding-inline: 4px;")
       ),
       locations = gt::cells_column_spanners()
     ) |>
@@ -323,12 +324,13 @@ gt_theme_hokusai <- function(
   font = NULL
 ) {
   # gt keeps one raw CSS string per cell, so the indent restates the figure
-  # style it would otherwise replace.
+  # style it would otherwise replace. Only rows inside a named group step in;
+  # ungrouped rows keep the flush margin.
   if (.has_row_groups(data)) {
     styled_table <- gt::tab_style(
       styled_table,
       style = paste(.figure_css, .stub_indent_css),
-      locations = gt::cells_stub()
+      locations = gt::cells_stub(rows = .grouped_row_indices(data))
     )
   }
 
@@ -345,7 +347,8 @@ gt_theme_hokusai <- function(
     gt::cell_text(color = summary_color, weight = "700"),
     .figure_css
   )
-  for (group in .summary_groups(data)) {
+  summary_groups <- .summary_groups(data)
+  for (group in summary_groups) {
     styled_table <- gt::tab_style(
       styled_table,
       style = summary_style,
@@ -358,19 +361,20 @@ gt_theme_hokusai <- function(
       style = summary_label_style,
       locations = gt::cells_stub_summary(groups = group, rows = TRUE)
     )
-    # gt rules off the last summary row in the summary rule color. In a
-    # collapsed table that edge wins over the blue rule of the next group.
-    last_row <- .summary_row_count(data, group)
-    styled_table <- gt::tab_style(
+  }
+  if (length(summary_groups) > 0L) {
+    # gt marks the final rendered row and supplies its table id to Sass.
+    # The extra class overrides the gray edge without coloring grand totals.
+    styled_table <- gt::opt_css(
       styled_table,
-      style = gt::cell_borders(
-        sides = "bottom",
-        color = rule_color,
-        weight = gt::px(1)
-      ),
-      locations = list(
-        gt::cells_summary(groups = group, rows = last_row),
-        gt::cells_stub_summary(groups = group, rows = last_row)
+      css = paste0(
+        "@if $element_id != null {\n",
+        "  ##{$element_id} .gt_summary_row.gt_last_summary_row {\n",
+        "    border-bottom-color: ",
+        rule_color,
+        ";\n",
+        "  }\n",
+        "}"
       )
     )
   }
