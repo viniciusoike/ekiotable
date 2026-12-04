@@ -5,11 +5,16 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Table theme gallery • ekiotable</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Lato-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Fira_Code-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Lora-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Lato-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Fira_Code-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Lora-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Table theme gallery">
@@ -69,8 +74,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Table theme gallery</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Table theme gallery</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/viniciusoike/ekiotable/blob/master/vignettes/articles/theme-gallery.Rmd" class="external-link"><code>vignettes/articles/theme-gallery.Rmd</code></a></small>
@@ -156,7 +160,17 @@ and size supplies the stub labels (<code>rowname_col</code>). Only
 additive quantities receive totals; average prices are left blank in
 summary rows.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">complete_table</span> <span class="op">&lt;-</span> <span class="va">pizza_data</span> <span class="op">|&gt;</span></span>
+<code class="sourceCode R"><span><span class="co"># gt appends column-label marks. Float the label to keep its right edge aligned.</span></span>
+<span><span class="va">footnoted_label</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">label</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="co"># shortcut: reserves room for single-digit marks, adjust for wider marks.</span></span>
+<span>  <span class="va">style</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span></span>
+<span>    <span class="st">"float: right; margin-left: .2em;"</span>,</span>
+<span>    <span class="st">"max-width: calc(100% - .7em); overflow-wrap: anywhere;"</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="fu">gt</span><span class="fu">::</span><span class="fu"><a href="https://gt.rstudio.com/reference/html.html" class="external-link">html</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">'&lt;span style="'</span>, <span class="va">style</span>, <span class="st">'"&gt;'</span>, <span class="va">label</span>, <span class="st">"&lt;/span&gt;"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">complete_table</span> <span class="op">&lt;-</span> <span class="va">pizza_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/gt.html" class="external-link">gt</a></span><span class="op">(</span>rowname_col <span class="op">=</span> <span class="st">"size"</span>, groupname_col <span class="op">=</span> <span class="st">"category"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/tab_header.html" class="external-link">tab_header</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"Pizza sales by category and size"</span>,</span>
@@ -165,9 +179,9 @@ summary rows.</p>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/tab_stubhead.html" class="external-link">tab_stubhead</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Size"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/tab_spanner.html" class="external-link">tab_spanner</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Sales"</span>, columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">pizzas</span>, <span class="va">revenue</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/cols_label.html" class="external-link">cols_label</a></span><span class="op">(</span></span>
-<span>    pizzas <span class="op">=</span> <span class="st">"Pizzas sold"</span>,</span>
+<span>    pizzas <span class="op">=</span> <span class="fu">footnoted_label</span><span class="op">(</span><span class="st">"Pizzas sold"</span><span class="op">)</span>,</span>
 <span>    revenue <span class="op">=</span> <span class="st">"Revenue"</span>,</span>
-<span>    average_price <span class="op">=</span> <span class="st">"Average price"</span></span>
+<span>    average_price <span class="op">=</span> <span class="fu">footnoted_label</span><span class="op">(</span><span class="st">"Average price"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/fmt_integer.html" class="external-link">fmt_integer</a></span><span class="op">(</span>columns <span class="op">=</span> <span class="va">pizzas</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/fmt_currency.html" class="external-link">fmt_currency</a></span><span class="op">(</span>columns <span class="op">=</span> <span class="va">revenue</span>, currency <span class="op">=</span> <span class="st">"USD"</span>, decimals <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -695,10 +709,10 @@ four palettes and the default.</p>
     </tr>
 <tr class="gt_col_headings gt_spanner_row">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="col" id="a::stub">Model</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="colgroup" id="Performance">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D; padding-inline: 4px;" scope="colgroup" id="Performance">
         <div class="gt_column_spanner">Performance</div>
       </th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="colgroup" id="Fuel-economy-(mpg)">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D; padding-inline: 4px;" scope="colgroup" id="Fuel-economy-(mpg)">
         <div class="gt_column_spanner">Fuel economy (mpg)</div>
       </th>
     </tr>
@@ -1193,6 +1207,10 @@ four palettes and the default.</p>
 #eexombwkke div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
+
+#eexombwkke .gt_summary_row.gt_last_summary_row {
+  border-bottom-color: #204D6D;
+}
 </style>
 <table class="table gt_table" style="table-layout:fixed;width:100%;" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
 <colgroup>
@@ -1210,14 +1228,16 @@ four palettes and the default.</p>
     </tr>
 <tr class="gt_col_headings gt_spanner_row">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="col" id="a::stub">Size</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="colgroup" id="Sales">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D; padding-inline: 4px;" scope="colgroup" id="Sales">
         <div class="gt_column_spanner">Sales</div>
       </th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="col" id="average_price">Average price<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="col" id="average_price">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Average price</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
 </th>
     </tr>
 <tr class="gt_col_headings">
-<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="col" id="pizzas">Pizzas sold<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="col" id="pizzas">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Pizzas sold</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #EFEADE; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #204D6D; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D; box-shadow: 1px 0 0 0 #204D6D;" scope="col" id="revenue">Revenue</th>
     </tr>
@@ -1245,10 +1265,10 @@ four palettes and the default.</p>
 <td headers="Chicken stub_1_3 average_price" class="gt_row gt_right" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.75</td>
 </tr>
 <tr>
-<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">Total</th>
-<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">11,050</td>
-<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">$195,920</td>
-<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;"><br></td>
+<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,050</td>
+<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$195,920</td>
+<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Classic">Classic</th>
@@ -1284,10 +1304,10 @@ four palettes and the default.</p>
 <td headers="Classic stub_1_8 average_price" class="gt_row gt_right gt_striped" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$35.95</td>
 </tr>
 <tr>
-<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">Total</th>
-<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">14,888</td>
-<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">$220,053</td>
-<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;"><br></td>
+<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">14,888</td>
+<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$220,053</td>
+<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Supreme">Supreme</th>
@@ -1311,10 +1331,10 @@ four palettes and the default.</p>
 <td headers="Supreme stub_1_11 average_price" class="gt_row gt_right" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.65</td>
 </tr>
 <tr>
-<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">Total</th>
-<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">11,987</td>
-<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">$208,197</td>
-<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;"><br></td>
+<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,987</td>
+<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$208,197</td>
+<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Veggie">Veggie</th>
@@ -1338,10 +1358,10 @@ four palettes and the default.</p>
 <td headers="Veggie stub_1_14 average_price" class="gt_row gt_right gt_striped" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$19.29</td>
 </tr>
 <tr>
-<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">Total</th>
-<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">11,649</td>
-<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">$193,690</td>
-<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;"><br></td>
+<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,649</td>
+<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$193,690</td>
+<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr>
 <th id="grand_summary_stub_1" scope="row" class="gt_row gt_left gt_stub gt_grand_summary_row gt_first_grand_summary_row gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Grand total</th>
@@ -1838,10 +1858,10 @@ four.</p>
     </tr>
 <tr class="gt_col_headings gt_spanner_row">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="col" id="a::stub">Model</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="colgroup" id="Performance">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C; padding-inline: 4px;" scope="colgroup" id="Performance">
         <div class="gt_column_spanner">Performance</div>
       </th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="colgroup" id="Fuel-economy-(mpg)">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C; padding-inline: 4px;" scope="colgroup" id="Fuel-economy-(mpg)">
         <div class="gt_column_spanner">Fuel economy (mpg)</div>
       </th>
     </tr>
@@ -2336,6 +2356,10 @@ four.</p>
 #kgufivjubq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
+
+#kgufivjubq .gt_summary_row.gt_last_summary_row {
+  border-bottom-color: #3F5C6C;
+}
 </style>
 <table class="table gt_table" style="table-layout:fixed;width:100%;" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
 <colgroup>
@@ -2353,14 +2377,16 @@ four.</p>
     </tr>
 <tr class="gt_col_headings gt_spanner_row">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="col" id="a::stub">Size</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="colgroup" id="Sales">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C; padding-inline: 4px;" scope="colgroup" id="Sales">
         <div class="gt_column_spanner">Sales</div>
       </th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="col" id="average_price">Average price<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="col" id="average_price">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Average price</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
 </th>
     </tr>
 <tr class="gt_col_headings">
-<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="col" id="pizzas">Pizzas sold<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="col" id="pizzas">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Pizzas sold</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #DDD5C4; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #3F5C6C; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C; box-shadow: 1px 0 0 0 #3F5C6C;" scope="col" id="revenue">Revenue</th>
     </tr>
@@ -2388,10 +2414,10 @@ four.</p>
 <td headers="Chicken stub_1_3 average_price" class="gt_row gt_right" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.75</td>
 </tr>
 <tr>
-<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">Total</th>
-<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">11,050</td>
-<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">$195,920</td>
-<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;"><br></td>
+<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,050</td>
+<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$195,920</td>
+<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Classic">Classic</th>
@@ -2427,10 +2453,10 @@ four.</p>
 <td headers="Classic stub_1_8 average_price" class="gt_row gt_right gt_striped" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$35.95</td>
 </tr>
 <tr>
-<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">Total</th>
-<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">14,888</td>
-<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">$220,053</td>
-<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;"><br></td>
+<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">14,888</td>
+<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$220,053</td>
+<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Supreme">Supreme</th>
@@ -2454,10 +2480,10 @@ four.</p>
 <td headers="Supreme stub_1_11 average_price" class="gt_row gt_right" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.65</td>
 </tr>
 <tr>
-<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">Total</th>
-<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">11,987</td>
-<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">$208,197</td>
-<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;"><br></td>
+<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,987</td>
+<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$208,197</td>
+<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Veggie">Veggie</th>
@@ -2481,10 +2507,10 @@ four.</p>
 <td headers="Veggie stub_1_14 average_price" class="gt_row gt_right gt_striped" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$19.29</td>
 </tr>
 <tr>
-<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">Total</th>
-<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">11,649</td>
-<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;">$193,690</td>
-<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #3F5C6C;"><br></td>
+<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,649</td>
+<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$193,690</td>
+<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr>
 <th id="grand_summary_stub_1" scope="row" class="gt_row gt_left gt_stub gt_grand_summary_row gt_first_grand_summary_row gt_last_summary_row" style="color: #3F5C6C; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Grand total</th>
@@ -2980,10 +3006,10 @@ four.</p>
     </tr>
 <tr class="gt_col_headings gt_spanner_row">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="col" id="a::stub">Model</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="colgroup" id="Performance">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471; padding-inline: 4px;" scope="colgroup" id="Performance">
         <div class="gt_column_spanner">Performance</div>
       </th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="colgroup" id="Fuel-economy-(mpg)">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471; padding-inline: 4px;" scope="colgroup" id="Fuel-economy-(mpg)">
         <div class="gt_column_spanner">Fuel economy (mpg)</div>
       </th>
     </tr>
@@ -3478,6 +3504,10 @@ four.</p>
 #orehalspkz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
+
+#orehalspkz .gt_summary_row.gt_last_summary_row {
+  border-bottom-color: #2A5471;
+}
 </style>
 <table class="table gt_table" style="table-layout:fixed;width:100%;" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
 <colgroup>
@@ -3495,14 +3525,16 @@ four.</p>
     </tr>
 <tr class="gt_col_headings gt_spanner_row">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="col" id="a::stub">Size</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="colgroup" id="Sales">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471; padding-inline: 4px;" scope="colgroup" id="Sales">
         <div class="gt_column_spanner">Sales</div>
       </th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="col" id="average_price">Average price<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="col" id="average_price">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Average price</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
 </th>
     </tr>
 <tr class="gt_col_headings">
-<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="col" id="pizzas">Pizzas sold<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="col" id="pizzas">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Pizzas sold</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #D3C8A9; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #2A5471; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471; box-shadow: 1px 0 0 0 #2A5471;" scope="col" id="revenue">Revenue</th>
     </tr>
@@ -3530,10 +3562,10 @@ four.</p>
 <td headers="Chicken stub_1_3 average_price" class="gt_row gt_right" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.75</td>
 </tr>
 <tr>
-<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">Total</th>
-<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">11,050</td>
-<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">$195,920</td>
-<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;"><br></td>
+<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,050</td>
+<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$195,920</td>
+<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Classic">Classic</th>
@@ -3569,10 +3601,10 @@ four.</p>
 <td headers="Classic stub_1_8 average_price" class="gt_row gt_right gt_striped" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$35.95</td>
 </tr>
 <tr>
-<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">Total</th>
-<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">14,888</td>
-<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">$220,053</td>
-<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;"><br></td>
+<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">14,888</td>
+<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$220,053</td>
+<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Supreme">Supreme</th>
@@ -3596,10 +3628,10 @@ four.</p>
 <td headers="Supreme stub_1_11 average_price" class="gt_row gt_right" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.65</td>
 </tr>
 <tr>
-<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">Total</th>
-<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">11,987</td>
-<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">$208,197</td>
-<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;"><br></td>
+<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,987</td>
+<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$208,197</td>
+<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Veggie">Veggie</th>
@@ -3623,10 +3655,10 @@ four.</p>
 <td headers="Veggie stub_1_14 average_price" class="gt_row gt_right gt_striped" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$19.29</td>
 </tr>
 <tr>
-<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">Total</th>
-<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">11,649</td>
-<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;">$193,690</td>
-<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #2A5471;"><br></td>
+<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,649</td>
+<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$193,690</td>
+<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #2A5471; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr>
 <th id="grand_summary_stub_1" scope="row" class="gt_row gt_left gt_stub gt_grand_summary_row gt_first_grand_summary_row gt_last_summary_row" style="color: #2C4254; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Grand total</th>
@@ -4122,10 +4154,10 @@ four.</p>
     </tr>
 <tr class="gt_col_headings gt_spanner_row">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="col" id="a::stub">Model</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="colgroup" id="Performance">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; box-shadow: 1px 0 0 0 #416880; padding-inline: 4px;" scope="colgroup" id="Performance">
         <div class="gt_column_spanner">Performance</div>
       </th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="colgroup" id="Fuel-economy-(mpg)">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; box-shadow: 1px 0 0 0 #416880; padding-inline: 4px;" scope="colgroup" id="Fuel-economy-(mpg)">
         <div class="gt_column_spanner">Fuel economy (mpg)</div>
       </th>
     </tr>
@@ -4620,6 +4652,10 @@ four.</p>
 #fvsybhaagl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
+
+#fvsybhaagl .gt_summary_row.gt_last_summary_row {
+  border-bottom-color: #416880;
+}
 </style>
 <table class="table gt_table" style="table-layout:fixed;width:100%;" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
 <colgroup>
@@ -4637,14 +4673,16 @@ four.</p>
     </tr>
 <tr class="gt_col_headings gt_spanner_row">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="col" id="a::stub">Size</th>
-      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="colgroup" id="Sales">
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; box-shadow: 1px 0 0 0 #416880; padding-inline: 4px;" scope="colgroup" id="Sales">
         <div class="gt_column_spanner">Sales</div>
       </th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="col" id="average_price">Average price<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="col" id="average_price">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Average price</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
 </th>
     </tr>
 <tr class="gt_col_headings">
-<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="col" id="pizzas">Pizzas sold<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="col" id="pizzas">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Pizzas sold</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #FCE8C6; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600; background-color: #416880; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880; box-shadow: 1px 0 0 0 #416880;" scope="col" id="revenue">Revenue</th>
     </tr>
@@ -4672,10 +4710,10 @@ four.</p>
 <td headers="Chicken stub_1_3 average_price" class="gt_row gt_right" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.75</td>
 </tr>
 <tr>
-<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">Total</th>
-<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">11,050</td>
-<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">$195,920</td>
-<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;"><br></td>
+<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,050</td>
+<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$195,920</td>
+<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Classic">Classic</th>
@@ -4711,10 +4749,10 @@ four.</p>
 <td headers="Classic stub_1_8 average_price" class="gt_row gt_right gt_striped" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$35.95</td>
 </tr>
 <tr>
-<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">Total</th>
-<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">14,888</td>
-<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">$220,053</td>
-<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;"><br></td>
+<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">14,888</td>
+<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$220,053</td>
+<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Supreme">Supreme</th>
@@ -4738,10 +4776,10 @@ four.</p>
 <td headers="Supreme stub_1_11 average_price" class="gt_row gt_right" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.65</td>
 </tr>
 <tr>
-<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">Total</th>
-<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">11,987</td>
-<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">$208,197</td>
-<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;"><br></td>
+<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,987</td>
+<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$208,197</td>
+<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Veggie">Veggie</th>
@@ -4765,10 +4803,10 @@ four.</p>
 <td headers="Veggie stub_1_14 average_price" class="gt_row gt_right gt_striped" style="font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$19.29</td>
 </tr>
 <tr>
-<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">Total</th>
-<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">11,649</td>
-<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">$193,690</td>
-<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;"><br></td>
+<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,649</td>
+<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$193,690</td>
+<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr>
 <th id="grand_summary_stub_1" scope="row" class="gt_row gt_left gt_stub gt_grand_summary_row gt_first_grand_summary_row gt_last_summary_row" style="color: #3D5369; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Grand total</th>
@@ -5257,6 +5295,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 #vijbfglzvn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
+
+#vijbfglzvn .gt_summary_row.gt_last_summary_row {
+  border-bottom-color: #204D6D;
+}
 </style>
 <table class="table gt_table" style="table-layout:fixed;width:100%;" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
 <colgroup>
@@ -5277,11 +5319,13 @@ page must load IBM Plex Mono; the theme does not.</p>
       <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="colgroup" id="Sales">
         <div class="gt_column_spanner">Sales</div>
       </th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="average_price">Average price<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="average_price">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Average price</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
 </th>
     </tr>
 <tr class="gt_col_headings">
-<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="pizzas">Pizzas sold<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="pizzas">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Pizzas sold</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="revenue">Revenue</th>
     </tr>
@@ -5309,10 +5353,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 <td headers="Chicken stub_1_3 average_price" class="gt_row gt_right" style="font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.75</td>
 </tr>
 <tr>
-<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">Total</th>
-<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">11,050</td>
-<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">$195,920</td>
-<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;"><br></td>
+<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,050</td>
+<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$195,920</td>
+<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Classic">Classic</th>
@@ -5348,10 +5392,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 <td headers="Classic stub_1_8 average_price" class="gt_row gt_right" style="font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$35.95</td>
 </tr>
 <tr>
-<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">Total</th>
-<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">14,888</td>
-<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">$220,053</td>
-<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;"><br></td>
+<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">14,888</td>
+<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$220,053</td>
+<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Supreme">Supreme</th>
@@ -5375,10 +5419,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 <td headers="Supreme stub_1_11 average_price" class="gt_row gt_right" style="font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.65</td>
 </tr>
 <tr>
-<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">Total</th>
-<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">11,987</td>
-<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">$208,197</td>
-<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;"><br></td>
+<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,987</td>
+<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$208,197</td>
+<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Veggie">Veggie</th>
@@ -5402,10 +5446,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 <td headers="Veggie stub_1_14 average_price" class="gt_row gt_right" style="font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$19.29</td>
 </tr>
 <tr>
-<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">Total</th>
-<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">11,649</td>
-<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;">$193,690</td>
-<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #204D6D;"><br></td>
+<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,649</td>
+<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$193,690</td>
+<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #204D6D; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr>
 <th id="grand_summary_stub_1" scope="row" class="gt_row gt_left gt_stub gt_grand_summary_row gt_first_grand_summary_row gt_last_summary_row" style="color: #204D6D; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Grand total</th>
@@ -5881,6 +5925,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 #egslqeqmfa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
+
+#egslqeqmfa .gt_summary_row.gt_last_summary_row {
+  border-bottom-color: #416880;
+}
 </style>
 <table class="table gt_table" style="table-layout:fixed;width:100%;" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
 <colgroup>
@@ -5901,11 +5949,13 @@ page must load IBM Plex Mono; the theme does not.</p>
       <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="colgroup" id="Sales">
         <div class="gt_column_spanner">Sales</div>
       </th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="average_price">Average price<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="average_price">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Average price</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
 </th>
     </tr>
 <tr class="gt_col_headings">
-<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="pizzas">Pizzas sold<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="pizzas">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Pizzas sold</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #262626; font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 600;" scope="col" id="revenue">Revenue</th>
     </tr>
@@ -5933,10 +5983,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 <td headers="Chicken stub_1_3 average_price" class="gt_row gt_right" style="font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.75</td>
 </tr>
 <tr>
-<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">Total</th>
-<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">11,050</td>
-<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">$195,920</td>
-<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;"><br></td>
+<th id="summary_stub_Chicken_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Chicken summary_stub_Chicken_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,050</td>
+<td headers="Chicken summary_stub_Chicken_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$195,920</td>
+<td headers="Chicken summary_stub_Chicken_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Classic">Classic</th>
@@ -5972,10 +6022,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 <td headers="Classic stub_1_8 average_price" class="gt_row gt_right" style="font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$35.95</td>
 </tr>
 <tr>
-<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">Total</th>
-<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">14,888</td>
-<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">$220,053</td>
-<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;"><br></td>
+<th id="summary_stub_Classic_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Classic summary_stub_Classic_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">14,888</td>
+<td headers="Classic summary_stub_Classic_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$220,053</td>
+<td headers="Classic summary_stub_Classic_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Supreme">Supreme</th>
@@ -5999,10 +6049,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 <td headers="Supreme stub_1_11 average_price" class="gt_row gt_right" style="font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$20.65</td>
 </tr>
 <tr>
-<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">Total</th>
-<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">11,987</td>
-<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">$208,197</td>
-<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;"><br></td>
+<th id="summary_stub_Supreme_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Supreme summary_stub_Supreme_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,987</td>
+<td headers="Supreme summary_stub_Supreme_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$208,197</td>
+<td headers="Supreme summary_stub_Supreme_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr class="gt_group_heading_row">
 <th colspan="4" class="gt_group_heading" style="color: #262626; font-weight: 700;" scope="colgroup" id="Veggie">Veggie</th>
@@ -6026,10 +6076,10 @@ page must load IBM Plex Mono; the theme does not.</p>
 <td headers="Veggie stub_1_14 average_price" class="gt_row gt_right" style="font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-variant-numeric: tabular-nums lining-nums;">$19.29</td>
 </tr>
 <tr>
-<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">Total</th>
-<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">11,649</td>
-<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;">$193,690</td>
-<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #416880;"><br></td>
+<th id="summary_stub_Veggie_1" scope="row" class="gt_row gt_left gt_stub gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Total</th>
+<td headers="Veggie summary_stub_Veggie_1 pizzas" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">11,649</td>
+<td headers="Veggie summary_stub_Veggie_1 revenue" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">$193,690</td>
+<td headers="Veggie summary_stub_Veggie_1 average_price" class="gt_row gt_right gt_summary_row gt_first_summary_row thick gt_last_summary_row" style="color: #416880; font-family: 'IBM Plex Mono', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;"><br></td>
 </tr>
 <tr>
 <th id="grand_summary_stub_1" scope="row" class="gt_row gt_left gt_stub gt_grand_summary_row gt_first_grand_summary_row gt_last_summary_row" style="color: #3D5369; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;">Grand total</th>
@@ -7049,11 +7099,13 @@ not add a footer.</p>
       <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="2" style="color: #FFFFFF; font-family: Lato; font-weight: 700; background-color: #1E3A5F; box-shadow: 1px 0 0 0 #1E3A5F;" scope="colgroup" id="Sales">
         <div class="gt_column_spanner">Sales</div>
       </th>
-      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #FFFFFF; font-family: Lato; font-weight: 600; background-color: #1E3A5F; box-shadow: 1px 0 0 0 #1E3A5F;" scope="col" id="average_price">Average price<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="2" colspan="1" style="color: #FFFFFF; font-family: Lato; font-weight: 600; background-color: #1E3A5F; box-shadow: 1px 0 0 0 #1E3A5F;" scope="col" id="average_price">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Average price</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span>
 </th>
     </tr>
 <tr class="gt_col_headings">
-<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #FFFFFF; font-family: Lato; font-weight: 600; background-color: #1E3A5F; box-shadow: 1px 0 0 0 #1E3A5F;" scope="col" id="pizzas">Pizzas sold<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #FFFFFF; font-family: Lato; font-weight: 600; background-color: #1E3A5F; box-shadow: 1px 0 0 0 #1E3A5F;" scope="col" id="pizzas">
+<span style="float: right; margin-left: .2em; max-width: calc(100% - .7em); overflow-wrap: anywhere;">Pizzas sold</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #FFFFFF; font-family: Lato; font-weight: 600; background-color: #1E3A5F; box-shadow: 1px 0 0 0 #1E3A5F;" scope="col" id="revenue">Revenue</th>
     </tr>

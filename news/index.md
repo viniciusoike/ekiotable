@@ -73,6 +73,10 @@
   header band: column labels use 8px padding, and spanners use the same
   semibold weight as labels.
 
+- [`gt_theme_hokusai()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_hokusai.md)
+  gives spanner underlines equal insets on both sides
+  ([\#17](https://github.com/viniciusoike/ekiotable/issues/17)).
+
 - Changed row group headings in
   [`gt_theme_ekio()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_ekio.md)
   and
@@ -86,6 +90,38 @@
   site.
 
 ### Bug fixes
+
+- Fixed the blue closing rule after a group summary landing on the wrong
+  row or failing to render. gt merges summary rows that share a display
+  label, even when their ids differ, and resolves row targeting by id,
+  so
+  [`gt_theme_hokusai()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_hokusai.md)
+  and
+  [`gt_theme_ekio_dashboard()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_ekio_dashboard.md)
+  now rule off the rendered final summary row with CSS scoped to the
+  table.
+
+- Fixed
+  [`gt_theme_ekio_dashboard()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_ekio_dashboard.md)
+  leaving dark column labels on a header band filled by an earlier
+  theme. It now resets only the header cells that carry an inherited
+  fill, so a later
+  [`tab_options()`](https://gt.rstudio.com/reference/tab_options.html)
+  background still wins on a fresh table.
+
+- Fixed `gt_theme_ekio(stripe = FALSE)` keeping a striped stub when the
+  table was striped by an earlier theme. The stub now stays unstriped,
+  matching the theme’s design.
+
+- Fixed row labels outside any group appearing indented under a group
+  heading in partly grouped tables. Only rows inside a named group
+  indent.
+
+- Fixed derived font sizes collapsing to `0px` and negative values at
+  the smallest accepted `font_size`. Column labels, source notes, and
+  footnotes keep a 1px floor.
+
+- Removed the unused `mist` color values from the Hokusai palettes.
 
 - Fixed tabular figures leaking to other tables. Both themes set
   `font-variant-numeric` on their own body, stub, and summary cells
