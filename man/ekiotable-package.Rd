@@ -6,6 +6,8 @@
 \alias{ekiotable-package}
 \title{ekiotable: EKIO Visual Identity System for Tables}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 EKIO-branded styling for 'gt' tables. Applies the same brand color and type tokens used by the 'ekioplot' package, so charts and tables produced for EKIO share one visual identity.
 }
 \seealso{
