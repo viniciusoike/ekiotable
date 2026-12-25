@@ -24,6 +24,32 @@
   return(unname(hex))
 }
 
+# Choice arguments ----------------------------------------------------------
+
+# match.arg() for theme arguments, with errors that name the argument and the
+# theme. `choices` must repeat the argument's default vector, which stands for
+# its first element, as does NULL. Unique partial matches are accepted.
+.match_choice <- function(value, choices, arg, call = parent.frame()) {
+  if (is.null(value) || identical(value, choices)) {
+    return(choices[[1L]])
+  }
+  if (!is.character(value) || length(value) != 1L || is.na(value)) {
+    cli::cli_abort("{.arg {arg}} must be a single string.", call = call)
+  }
+
+  matched <- pmatch(value, choices)
+  if (is.na(matched)) {
+    cli::cli_abort(
+      c(
+        "{.arg {arg}} must be one of {.val {choices}}.",
+        "x" = "Got {.val {value}}."
+      ),
+      call = call
+    )
+  }
+  return(choices[[matched]])
+}
+
 # Surface resolution --------------------------------------------------------
 
 # Same vocabulary as theme_ekio(background =): three named surfaces on one
@@ -90,6 +116,25 @@
 # fill over the seam to its right.
 .header_seam_css <- function(fill) {
   return(paste0("box-shadow: 1px 0 0 0 ", toupper(fill), ";"))
+}
+
+# Links do not inherit the header cell's text color, so on a filled band they
+# keep the browser blue. The rule goes through opt_css() because a cell style
+# cannot reach a link inside the cell, and the table id keeps it off other
+# tables on the page.
+.header_link_css <- function(styled_table) {
+  styled_table <- gt::opt_css(
+    styled_table,
+    css = paste0(
+      "@if $element_id != null {\n",
+      "  ##{$element_id} .gt_col_headings a {\n",
+      "    color: inherit;\n",
+      "    text-decoration: underline;\n",
+      "  }\n",
+      "}"
+    )
+  )
+  return(styled_table)
 }
 
 .ekio_font_stacks <- c(
