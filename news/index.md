@@ -1,6 +1,6 @@
 # Changelog
 
-## ekiotable (development version)
+## ekiotable 0.2.1
 
 - Fixed links in column labels, spanners, and the stubhead, which were
   unreadable on the blue header band of
@@ -27,6 +27,10 @@
   alignment. The help pages list the header styles that still need
   [`tab_style()`](https://gt.rstudio.com/reference/tab_style.html)
   ([\#22](https://github.com/viniciusoike/ekiotable/issues/22)).
+
+- Fixed the subtitle size in Word output, where the themes wrote a pixel
+  value that Word does not accept. The subtitle now uses gt’s standard
+  size ([\#25](https://github.com/viniciusoike/ekiotable/issues/25)).
 
 ## ekiotable 0.2.0
 

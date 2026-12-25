@@ -8,15 +8,15 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/viniciusoike/ekiotable/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/viniciusoike/ekiotable/blob/v0.2.1/DESCRIPTION)
 
 Oike V (2026). *ekiotable: EKIO Visual Identity System for Tables*. R
-package version 0.2.0, <https://viniciusoike.github.io/ekiotable/>.
+package version 0.2.1, <https://viniciusoike.github.io/ekiotable/>.
 
     @Manual{,
       title = {ekiotable: EKIO Visual Identity System for Tables},
       author = {Vinicius Oike},
       year = {2026},
-      note = {R package version 0.2.0},
+      note = {R package version 0.2.1},
       url = {https://viniciusoike.github.io/ekiotable/},
     }
