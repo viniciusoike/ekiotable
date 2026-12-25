@@ -1,4 +1,4 @@
-# ekiotable (development version)
+# ekiotable 0.2.1
 
 * Fixed links in column labels, spanners, and the stubhead, which were
   unreadable on the blue header band of `gt_theme_ekio()` and
@@ -16,6 +16,9 @@
   weight of column labels, stub cells, and row groups, the subtitle size, or
   the heading alignment. The help pages list the header styles that still need
   `tab_style()` (#22).
+
+* Fixed the subtitle size in Word output, where the themes wrote a pixel value
+  that Word does not accept. The subtitle now uses gt's standard size (#25).
 
 # ekiotable 0.2.0
 
