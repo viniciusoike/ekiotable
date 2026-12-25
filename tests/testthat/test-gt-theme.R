@@ -179,11 +179,10 @@ test_that("the fonts resolve for the theme", {
   out <- gt_theme_ekio(small_tbl())
   expect_equal(unlist(gt_option(out, "table_font_names"))[[1]], "Lato")
 
-  titles <- vapply(
+  titles <- unlist(lapply(
     gt_styles_at(out, "title"),
-    function(s) s$cell_text$font %||% NA_character_,
-    character(1)
-  )
+    function(s) s$cell_text$font
+  ))
   expect_equal("Lora" %in% titles, TRUE)
 
   slab <- gt_theme_ekio(small_tbl(), font_body = "roboto_slab")
