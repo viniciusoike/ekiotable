@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/viniciusoike/ekiotable/blob/v0.2.1/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/viniciusoike/ekiotable/blob/master/DESCRIPTION)
 
 Oike V (2026). *ekiotable: EKIO Visual Identity System for Tables*. R
 package version 0.2.1, <https://viniciusoike.github.io/ekiotable/>.
