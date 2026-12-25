@@ -61,7 +61,35 @@ Apply the theme before any cell-specific highlighting. Other font arguments
 and options follow \code{\link[=gt_theme_ekio]{gt_theme_ekio()}}. Dashboards usually need less than the
 full width; set \code{table_width} or use \code{\link[gt:cols_width]{gt::cols_width()}} when a narrow table
 leaves a gap after the stub.
+
+This theme adds no header fill, so a later
+\code{gt::tab_options(column_labels.background.color = )} call works here. It has
+no effect when the table already had a theme that fills the header. The stub
+font comes from \code{font_stub}, so a later \code{\link[gt:opt_table_font]{gt::opt_table_font()}} call does not
+change it.
+
+Some families, such as Host Grotesk, ship semibold under a separate family
+name, which comes first in the label and stub fonts. When the labels or stub
+use such a family and its semibold font is installed, they can look semibold
+even with a normal weight. To avoid this, set the family and weight together
+with \code{\link[gt:tab_style]{gt::tab_style()}} and \code{gt::cell_text(font = , weight = )}.
 }
+\section{Changing header styles after the theme}{
+
+A later \code{\link[gt:tab_options]{gt::tab_options()}} call changes the weight of column labels, stub
+cells, and row groups, the subtitle size, and the heading alignment. Tables
+built with \code{row_group_as_column = TRUE} take the row group weight from
+\code{stub_row_group.font.weight}.
+
+Use a later \code{\link[gt:tab_style]{gt::tab_style()}} call with \code{\link[gt:cell_fill]{gt::cell_fill()}} or
+\code{\link[gt:cell_text]{gt::cell_text()}} to change the header fill, the label color, or the weight
+of the title, subtitle, and spanners.
+
+The \verb{font_*} arguments set the fonts of the title, subtitle, column labels,
+stubhead, spanners, and numeric cells. A later \code{\link[gt:opt_table_font]{gt::opt_table_font()}} call
+does not change those fonts.
+}
+
 \examples{
 head(mtcars) |>
   gt::gt() |>

@@ -105,6 +105,143 @@ test_that("filled header cells cover the sub-pixel seams between them", {
   }
 })
 
+# One cell in every header location. The text of each cell names its place.
+header_tbl <- function(group_column = FALSE) {
+  d <- data.frame(g = "group", row = "stub", x = "cell")
+  gt::gt(
+    d,
+    groupname_col = "g",
+    rowname_col = "row",
+    row_group_as_column = group_column
+  ) |>
+    gt::cols_label(x = "label") |>
+    gt::tab_spanner(label = "spanner", columns = "x") |>
+    gt::tab_stubhead(label = "stubhead") |>
+    gt::tab_header(title = "title", subtitle = "subtitle")
+}
+
+# The value of a CSS property that reaches each cell of header_tbl(). gt
+# inlines the CSS and may repeat a property, so the last declaration wins.
+header_css <- function(tbl, property) {
+  cells <- c(
+    "title",
+    "subtitle",
+    "label",
+    "stubhead",
+    "spanner",
+    "stub",
+    "group"
+  )
+  html <- as.character(gt::as_raw_html(tbl))
+  vapply(
+    cells,
+    function(cell) {
+      tag <- paste0("<t[dh][^>]*>(?=\\s*(<(div|span)[^>]*>)?", cell, "<)")
+      tag <- regmatches(html, regexpr(tag, html, perl = TRUE))
+      value <- paste0("(?<=[ ;\"])", property, ": [^;\"]+")
+      values <- regmatches(tag, gregexpr(value, tag, perl = TRUE))[[1]]
+      sub(".*: ", "", values[length(values)])
+    },
+    character(1)
+  )
+}
+
+test_that("header cells keep their weight, subtitle size, and alignment", {
+  local_font_options()
+  spanner_weight <- c(ekio = "700", hokusai = "600", dashboard = "600")
+  subtitle_size <- c(ekio = "14px", hokusai = "16px", dashboard = "13px")
+
+  for (name in names(themes)) {
+    for (group_column in c(FALSE, TRUE)) {
+      out <- themes[[name]](header_tbl(group_column))
+
+      expect_identical(
+        header_css(out, "font-weight"),
+        c(
+          title = "600",
+          subtitle = "normal",
+          label = "600",
+          stubhead = "600",
+          spanner = spanner_weight[[name]],
+          stub = "600",
+          group = "700"
+        )
+      )
+      expect_identical(
+        header_css(out, "font-size")[["subtitle"]],
+        subtitle_size[[name]]
+      )
+      align <- header_css(out, "text-align")
+      expect_identical(unname(align[c("title", "subtitle")]), c("left", "left"))
+    }
+  }
+})
+
+test_that("table options set after a theme reach the header cells", {
+  local_font_options()
+  for (theme in themes) {
+    for (group_column in c(FALSE, TRUE)) {
+      out <- theme(header_tbl(group_column)) |>
+        gt::tab_options(
+          heading.align = "right",
+          heading.subtitle.font.size = gt::px(30),
+          column_labels.font.weight = "300",
+          stub.font.weight = "400",
+          row_group.font.weight = "500",
+          stub_row_group.font.weight = "800"
+        )
+      weight <- header_css(out, "font-weight")
+      align <- header_css(out, "text-align")
+
+      expect_identical(weight[["label"]], "300")
+      expect_identical(weight[["stubhead"]], "300")
+      expect_identical(weight[["stub"]], "400")
+      expect_identical(weight[["group"]], if (group_column) "800" else "500")
+      expect_identical(header_css(out, "font-size")[["subtitle"]], "30px")
+      expect_identical(align[["title"]], "right")
+      expect_identical(align[["subtitle"]], "right")
+    }
+  }
+})
+
+test_that("a second theme sets every header weight, size, and alignment", {
+  local_font_options()
+  properties <- c("font-weight", "font-size", "text-align")
+  for (group_column in c(FALSE, TRUE)) {
+    tbl <- header_tbl(group_column)
+    for (second in names(themes)) {
+      alone <- themes[[second]](tbl)
+      for (first in setdiff(names(themes), second)) {
+        stacked <- themes[[second]](themes[[first]](tbl))
+        for (property in properties) {
+          expect_identical(
+            header_css(stacked, property),
+            header_css(alone, property),
+            info = paste(first, "then", second)
+          )
+        }
+      }
+    }
+  }
+})
+
+test_that("a later tab_style() changes the label fill and color", {
+  local_font_options()
+  for (theme in themes) {
+    out <- theme(header_tbl()) |>
+      gt::tab_style(
+        style = list(
+          gt::cell_fill(color = "#FFD700"),
+          gt::cell_text(color = "#102030")
+        ),
+        locations = gt::cells_column_labels()
+      )
+
+    expect_identical(header_css(out, "background-color")[["label"]], "#FFD700")
+    expect_identical(header_css(out, "color")[["label"]], "#102030")
+  }
+})
+
 # One link in every header location, and one in every other place that takes one.
 linked_tbl <- function(id = NULL) {
   link <- function(text) {

@@ -27,6 +27,20 @@
 #'   the page show through. A hex code is also accepted, though only the named
 #'   surfaces are checked for contrast against the brand scales.
 #'
+#' @section Changing header styles after the theme:
+#' A later [gt::tab_options()] call changes the weight of column labels, stub
+#' cells, and row groups, the subtitle size, and the heading alignment. Tables
+#' built with `row_group_as_column = TRUE` take the row group weight from
+#' `stub_row_group.font.weight`.
+#'
+#' Use a later [gt::tab_style()] call with [gt::cell_fill()] or
+#' [gt::cell_text()] to change the header fill, the label color, or the weight
+#' of the title, subtitle, and spanners.
+#'
+#' The `font_*` arguments set the fonts of the title, subtitle, column labels,
+#' stubhead, spanners, and numeric cells. A later [gt::opt_table_font()] call
+#' does not change those fonts.
+#'
 #' @return A styled gt table object.
 #' @export
 #'
@@ -35,6 +49,15 @@
 #' head(mtcars, 10) |>
 #'   gt() |>
 #'   gt_theme_ekio()
+#'
+#' # Change the column label fill and color after the theme
+#' head(mtcars, 10) |>
+#'   gt() |>
+#'   gt_theme_ekio() |>
+#'   tab_style(
+#'     style = list(cell_fill(color = "gold"), cell_text(color = "black")),
+#'     locations = cells_column_labels()
+#'   )
 
 # Four rungs of one blue carry four jobs, light to dark: 600 is the editorial
 # voice, ruling off the heading and the row groups; 700 is structure, the
@@ -85,7 +108,6 @@ gt_theme_ekio <- function(
   label_style <- list(
     gt::cell_text(
       color = ekioplot::ekio_text_on(colors$structure),
-      weight = "600",
       font = font_labels
     ),
     gt::cell_fill(color = colors$structure),
@@ -101,6 +123,7 @@ gt_theme_ekio <- function(
       table.background.color = surface,
 
       heading.background.color = surface,
+      heading.align = "left",
       heading.title.font.size = gt::px(font_size + 6),
       heading.title.font.weight = "600",
       heading.subtitle.font.size = gt::px(font_size),
@@ -127,6 +150,8 @@ gt_theme_ekio <- function(
       row_group.border.bottom.style = "none",
 
       stub.font.weight = "600",
+      # gt reads this one when the groups sit in their own column.
+      stub_row_group.font.weight = "700",
 
       data_row.padding = gt::px(8),
       row.striping.include_table_body = stripe,
@@ -186,22 +211,22 @@ gt_theme_ekio <- function(
       ),
       locations = gt::cells_body()
     ) |>
+    # gt overrides the title and subtitle weight options with its own
+    # gt_font_normal class, so both weights stay cell styles.
     gt::tab_style(
       style = gt::cell_text(
         font = font_title,
         color = colors$title,
-        weight = "600",
-        align = "left"
+        weight = "600"
       ),
       locations = gt::cells_title(groups = "title")
     ) |>
     gt::tab_style(
       style = gt::cell_text(
+        # Without a font here, Word output falls back to Calibri.
         font = font_body,
         color = colors$text_light,
-        weight = "normal",
-        size = gt::px(font_size),
-        align = "left"
+        weight = "normal"
       ),
       locations = gt::cells_title(groups = "subtitle")
     ) |>
@@ -211,7 +236,6 @@ gt_theme_ekio <- function(
     gt::tab_style(
       style = gt::cell_text(
         color = colors$text_mid,
-        weight = "600",
         align = "left"
       ),
       locations = gt::cells_stub()
@@ -223,7 +247,7 @@ gt_theme_ekio <- function(
     # Body text color, so a group heading does not read as a summary. The
     # blue rule above it carries the accent.
     gt::tab_style(
-      style = gt::cell_text(color = colors$text, weight = "700"),
+      style = gt::cell_text(color = colors$text),
       locations = gt::cells_row_groups()
     ) |>
     gt::tab_style(
