@@ -60,13 +60,15 @@ test_that("column labels are plain text over a blue rule", {
   expect_equal(gt_option(out, "column_labels_border_bottom_width"), "2px")
   expect_equal(gt_option(out, "column_labels_border_bottom_color"), "#416880")
   expect_equal(gt_option(out, "column_labels_font_size"), "13px")
+  expect_equal(gt_option(out, "column_labels_font_weight"), "600")
 
   for (location in c("columns_columns", "columns_groups")) {
     style <- gt_styles_at(out, location)[[1]]
     expect_equal(style$cell_text$color, "#262626")
-    expect_equal(style$cell_text$weight, "600")
     expect_null(style$cell_fill)
   }
+  spanner <- gt_styles_at(out, "columns_groups")[[1]]
+  expect_equal(spanner$cell_text$weight, "600")
 })
 
 test_that("a later background option sets dashboard header cells without fills", {

@@ -28,6 +28,19 @@
 #' and options follow [gt_theme_ekio()]. Dashboards usually need less than the
 #' full width; set `table_width` or use [gt::cols_width()] when a narrow table
 #' leaves a gap after the stub.
+#'
+#' This theme adds no header fill, so a later
+#' `gt::tab_options(column_labels.background.color = )` call works here. It has
+#' no effect when the table already had a theme that fills the header. The stub
+#' font comes from `font_stub`, so a later [gt::opt_table_font()] call does not
+#' change it.
+#'
+#' Some families, such as Host Grotesk, ship semibold under a separate family
+#' name, which comes first in the label and stub fonts. When the labels or stub
+#' use such a family and its semibold font is installed, they can look semibold
+#' even with a normal weight. To avoid this, set the family and weight together
+#' with [gt::tab_style()] and `gt::cell_text(font = , weight = )`.
+#' @inheritSection gt_theme_ekio Changing header styles after the theme
 #' @return A styled gt table object.
 #' @export
 #' @examples
@@ -115,6 +128,7 @@ gt_theme_ekio_dashboard <- function(
       table_body.border.bottom.style = "none",
 
       heading.background.color = pal$canvas,
+      heading.align = "left",
       heading.title.font.size = gt::px(size_title),
       heading.title.font.weight = "600",
       heading.subtitle.font.size = gt::px(font_size),
@@ -139,6 +153,8 @@ gt_theme_ekio_dashboard <- function(
       row_group.border.bottom.style = "none",
 
       stub.font.weight = "600",
+      # gt reads this one when the groups sit in their own column.
+      stub_row_group.font.weight = "700",
 
       data_row.padding = gt::px(padding),
       row.striping.include_table_body = FALSE,
@@ -173,40 +189,39 @@ gt_theme_ekio_dashboard <- function(
       footnotes.background.color = pal$canvas
     ) |>
     gt::tab_style(
+      style = gt::cell_text(color = colors$text, font = stack_labels),
+      locations = list(gt::cells_column_labels(), gt::cells_stubhead())
+    ) |>
+    gt::tab_style(
       style = gt::cell_text(
         color = colors$text,
         weight = "600",
         font = stack_labels
       ),
-      locations = list(
-        gt::cells_column_labels(),
-        gt::cells_column_spanners(),
-        gt::cells_stubhead()
-      )
+      locations = gt::cells_column_spanners()
     ) |>
+    # gt overrides the title and subtitle weight options with its own
+    # gt_font_normal class, so both weights stay cell styles.
     gt::tab_style(
       style = gt::cell_text(
         font = stack_title,
         color = colors$title,
-        weight = "600",
-        align = "left"
+        weight = "600"
       ),
       locations = gt::cells_title(groups = "title")
     ) |>
     gt::tab_style(
       style = gt::cell_text(
+        # Without a font here, Word output falls back to Calibri.
         font = stack_body,
         color = colors$text_light,
-        weight = "normal",
-        size = gt::px(font_size),
-        align = "left"
+        weight = "normal"
       ),
       locations = gt::cells_title(groups = "subtitle")
     ) |>
     gt::tab_style(
       style = gt::cell_text(
         color = colors$text_mid,
-        weight = "600",
         font = stack_stub,
         align = "left"
       ),
@@ -217,7 +232,7 @@ gt_theme_ekio_dashboard <- function(
       locations = gt::cells_body(columns = tidyselect::where(is.numeric))
     ) |>
     gt::tab_style(
-      style = gt::cell_text(color = colors$text, weight = "700"),
+      style = gt::cell_text(color = colors$text),
       locations = gt::cells_row_groups()
     ) |>
     gt::tab_style(

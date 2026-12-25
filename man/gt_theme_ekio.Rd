@@ -51,9 +51,34 @@ The table sits on the same warm offwhite surface as \code{\link[ekioplot:theme_e
 so a chart and a table in one document share a background. No footer is
 added.
 }
+\section{Changing header styles after the theme}{
+
+A later \code{\link[gt:tab_options]{gt::tab_options()}} call changes the weight of column labels, stub
+cells, and row groups, the subtitle size, and the heading alignment. Tables
+built with \code{row_group_as_column = TRUE} take the row group weight from
+\code{stub_row_group.font.weight}.
+
+Use a later \code{\link[gt:tab_style]{gt::tab_style()}} call with \code{\link[gt:cell_fill]{gt::cell_fill()}} or
+\code{\link[gt:cell_text]{gt::cell_text()}} to change the header fill, the label color, or the weight
+of the title, subtitle, and spanners.
+
+The \verb{font_*} arguments set the fonts of the title, subtitle, column labels,
+stubhead, spanners, and numeric cells. A later \code{\link[gt:opt_table_font]{gt::opt_table_font()}} call
+does not change those fonts.
+}
+
 \examples{
 library(gt)
 head(mtcars, 10) |>
   gt() |>
   gt_theme_ekio()
+
+# Change the column label fill and color after the theme
+head(mtcars, 10) |>
+  gt() |>
+  gt_theme_ekio() |>
+  tab_style(
+    style = list(cell_fill(color = "gold"), cell_text(color = "black")),
+    locations = cells_column_labels()
+  )
 }
