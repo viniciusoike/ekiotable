@@ -1,5 +1,25 @@
 # Changelog
 
+## ekiotable (development version)
+
+- Fixed links in column labels, spanners, and the stubhead, which were
+  unreadable on the blue header band of
+  [`gt_theme_ekio()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_ekio.md)
+  and
+  [`gt_theme_hokusai()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_hokusai.md).
+  They now take the header text color and keep an underline
+  ([\#21](https://github.com/viniciusoike/ekiotable/issues/21)).
+
+- Fixed the errors for an invalid `palette` or `density` in
+  [`gt_theme_hokusai()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_hokusai.md)
+  and
+  [`gt_theme_ekio_dashboard()`](https://viniciusoike.github.io/ekiotable/reference/gt_theme_ekio_dashboard.md).
+  They now name the argument and the theme
+  ([\#23](https://github.com/viniciusoike/ekiotable/issues/23)).
+
+- Raised the minimum ekioplot version to 1.1.2, the release that the
+  table surface colors match.
+
 ## ekiotable 0.2.0
 
 ### Breaking changes
