@@ -20,6 +20,14 @@
 - Raised the minimum ekioplot version to 1.1.2, the release that the
   table surface colors match.
 
+- Fixed
+  [`tab_options()`](https://gt.rstudio.com/reference/tab_options.html)
+  calls made after a theme, which had no effect on the weight of column
+  labels, stub cells, and row groups, the subtitle size, or the heading
+  alignment. The help pages list the header styles that still need
+  [`tab_style()`](https://gt.rstudio.com/reference/tab_style.html)
+  ([\#22](https://github.com/viniciusoike/ekiotable/issues/22)).
+
 ## ekiotable 0.2.0
 
 ### Breaking changes

@@ -66,6 +66,28 @@ gt_theme_ekio(
 
 A styled gt table object.
 
+## Changing header styles after the theme
+
+A later
+[`gt::tab_options()`](https://gt.rstudio.com/reference/tab_options.html)
+call changes the weight of column labels, stub cells, and row groups,
+the subtitle size, and the heading alignment. Tables built with
+`row_group_as_column = TRUE` take the row group weight from
+`stub_row_group.font.weight`.
+
+Use a later
+[`gt::tab_style()`](https://gt.rstudio.com/reference/tab_style.html)
+call with
+[`gt::cell_fill()`](https://gt.rstudio.com/reference/cell_fill.html) or
+[`gt::cell_text()`](https://gt.rstudio.com/reference/cell_text.html) to
+change the header fill, the label color, or the weight of the title,
+subtitle, and spanners.
+
+The `font_*` arguments set the fonts of the title, subtitle, column
+labels, stubhead, spanners, and numeric cells. A later
+[`gt::opt_table_font()`](https://gt.rstudio.com/reference/opt_table_font.html)
+call does not change those fonts.
+
 ## Examples
 
 ``` r
