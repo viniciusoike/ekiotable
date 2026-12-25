@@ -16,12 +16,10 @@ used across EKIO charts and reports.
 
 ## Installation
 
-ekiotable and its only non-CRAN dependency,
-[ekioplot](https://github.com/viniciusoike/ekioplot), ship from the
-[viniciusoike r-universe](https://viniciusoike.r-universe.dev). Neither
-package is on CRAN. The command below installs both;
-`install.packages()` resolves `ekioplot` from the same universe
-automatically.
+ekiotable is on the [viniciusoike
+r-universe](https://viniciusoike.r-universe.dev), not on CRAN. It needs
+a newer [ekioplot](https://github.com/viniciusoike/ekioplot) than the
+CRAN release, and the command below installs both from r-universe.
 
 ``` r
 install.packages(

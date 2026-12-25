@@ -296,7 +296,7 @@ gt_theme_ekio <- function(
     )
   }
 
-  return(styled_table)
+  return(.header_link_css(styled_table))
 }
 
 # Argument validation -------------------------------------------------------

@@ -56,7 +56,7 @@ gt_theme_ekio_dashboard <- function(
     cli::cli_abort("{.arg data} must be a gt table object")
   }
 
-  density <- match.arg(density)
+  density <- .match_choice(density, c("compact", "dense"), "density")
   padding <- switch(density, compact = 4, dense = 2)
   if (is.null(font_size)) {
     font_size <- switch(density, compact = 13, dense = 12)
@@ -86,7 +86,7 @@ gt_theme_ekio_dashboard <- function(
   size_title <- font_size + 4
   size_notes <- font_size - 1
 
-  palette <- match.arg(palette)
+  palette <- .match_choice(palette, names(.hokusai_palettes), "palette")
   pal <- as.list(.hokusai_palettes[[palette]])
   colors <- list(
     title = pal$ink,

@@ -43,6 +43,8 @@ jobs:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
           use-public-rspm: always
+          # The ekioplot release this package needs is ahead of CRAN.
+          extra-repositories: https://viniciusoike.r-universe.dev
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:

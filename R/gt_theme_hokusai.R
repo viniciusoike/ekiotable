@@ -106,7 +106,7 @@ gt_theme_hokusai <- function(
   size_labels <- font_size + 2
   size_notes <- font_size - 1
 
-  palette <- match.arg(palette)
+  palette <- .match_choice(palette, names(.hokusai_palettes), "palette")
   pal <- as.list(.hokusai_palettes[[palette]])
   colors <- list(
     title = pal$ink,
@@ -305,6 +305,9 @@ gt_theme_hokusai <- function(
     grand_color = colors$structure_dark,
     rule_color = colors$editorial
   )
+  if (reversed) {
+    styled_table <- .header_link_css(styled_table)
+  }
 
   return(styled_table)
 }

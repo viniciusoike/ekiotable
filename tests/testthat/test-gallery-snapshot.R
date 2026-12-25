@@ -10,7 +10,12 @@ gallery_simple_table <- function() {
     gt::tab_header(title = "High-performance cars") |>
     gt::tab_stubhead(label = "Model") |>
     gt::tab_spanner(label = "Performance", columns = c(hp, trq)) |>
-    gt::tab_spanner(label = "Fuel economy (mpg)", columns = c(mpg_c, mpg_h)) |>
+    # gt versions differ in how they turn a label with spaces into an HTML id.
+    gt::tab_spanner(
+      label = "Fuel economy (mpg)",
+      columns = c(mpg_c, mpg_h),
+      id = "fuel-economy"
+    ) |>
     gt::cols_label(
       hp = "HP",
       trq = "Torque (lb-ft)",
@@ -41,6 +46,8 @@ gallery_complete_table <- function() {
     FUN = sum
   )
   pizza_data$average_price <- pizza_data$revenue / pizza_data$pizzas
+  # Some revenues end in exactly .50, which Windows formats differently.
+  pizza_data$revenue <- round(pizza_data$revenue)
   pizza_data$category <- paste0(
     toupper(substr(pizza_data$category, 1, 1)),
     substring(pizza_data$category, 2)

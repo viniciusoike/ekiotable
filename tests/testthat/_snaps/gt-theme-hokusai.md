@@ -11,8 +11,9 @@
     Code
       gt_theme_hokusai(small_tbl(), palette = "unknown")
     Condition
-      Error in `match.arg()`:
-      ! 'arg' should be one of "mountain", "wind", "blossom", "lake"
+      Error in `gt_theme_hokusai()`:
+      ! `palette` must be one of "mountain", "wind", "blossom", and "lake".
+      x Got "unknown".
 
 # gridlines can be enabled without changing data or emphasis
 
